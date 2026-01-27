@@ -7,9 +7,15 @@ import (
 	// "io"
 	"os"
 	"unicode/utf8"
+	"flag"
 )
 
 func main() {
+	
+	// Flag parse
+	wordPtr := flag.String("f", "cow", "Figure name. Values are cow, sheep and tux!")
+	flag.Parse()
+
 	info, _ := os.Stdin.Stat()
 	if info.Mode()&os.ModeCharDevice != 0 {
 		fmt.Println("This Command works with pipes, pipe something......")
@@ -32,7 +38,6 @@ func main() {
 
 		lines = append(lines, inputStr)
 	}
-
 	lines = tabsToSpaces(lines)
 	maxLen := calcMaxWidth(lines)
 	lines = normalizeString(lines, maxLen)
@@ -40,13 +45,51 @@ func main() {
 	cowString := buildBalloon(lines, maxLen)
 
 	fmt.Println(cowString)
+	printFigure(*wordPtr)
+}
+
+
+func printFigure(figure string) {
+	var cow = `         \  ^__^
+          \ (oo)\_______
+	    (__)\       )\/\
+	        ||----w |
+	        ||     ||
+		`
+
+	var sheep = `         \   __
+          \ UooU\.'@@@@@@'.
+            \__/(@@@@@@@@@@)
+                 (@@@@@@@@)
+                 'vv~~~~vv'
+	 `
+	var tux = `         \    .--.
+          \  |o_o |
+             |:_/ |
+            //   \ \
+           (|     | )
+           /'\_   _/ \
+           \___)=(___/
+		`
+	
+	figureClean := strings.ToLower(figure)
+
+	switch figureClean {
+		case "cow":
+			fmt.Println(cow)
+		case "sheep":
+			fmt.Println(sheep)
+		case "tux":
+			fmt.Println(tux)
+		case "default":
+			fmt.Println(cow)
+	}
 }
 
 func normalizeString(lines []string, maxwidth int) []string {
 	res := []string{}
 
 	for _, line := range lines {
-		fmt.Println(maxwidth, len(line))
 		normLine := line + strings.Repeat(" ", maxwidth-len(line))
 		res = append(res, normLine)
 	}
